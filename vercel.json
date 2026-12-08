@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/", "destination": "/unitedfront", "permanent": false }
+  ]
+}
