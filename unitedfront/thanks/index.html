@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>送信完了｜司法書士事務所ユナイテッドフロント</title>
+
+    <!-- afad グループ成果タグはここに設置予定 -->
+
+    <style>
+      :root {
+        --navy: #12365a;
+        --blue: #17669a;
+        --ink: #172b3c;
+        --muted: #607181;
+        --line: #dbe5eb;
+        --gold: #c4a361;
+        --gold-light: #e9cc8e;
+        --white: #fff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #eef3f6;
+        color: var(--ink);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic",
+          "Meiryo", sans-serif;
+        font-size: 16px;
+        line-height: 1.8;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .page {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 480px;
+        min-height: 100vh;
+        margin: 0 auto;
+        overflow: hidden;
+        background: var(--white);
+        box-shadow: 0 0 36px rgba(20, 49, 70, 0.08);
+      }
+
+      .header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 72px;
+        padding: 7px 10px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.96);
+      }
+
+      .logo-mark {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: var(--navy);
+        line-height: 1;
+        text-align: center;
+        text-decoration: none;
+      }
+
+      .logo-mark small {
+        margin-bottom: 1px;
+        color: #475762;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 7px;
+        font-weight: 700;
+        letter-spacing: 0.3em;
+      }
+
+      .logo-mark strong {
+        position: relative;
+        padding-bottom: 3px;
+        color: #172b3c;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 23px;
+        font-weight: 500;
+        letter-spacing: 0.035em;
+        white-space: nowrap;
+      }
+
+      .logo-mark strong::after {
+        position: absolute;
+        right: 2px;
+        bottom: 0;
+        left: 2px;
+        height: 1px;
+        background: #80909a;
+        content: "";
+      }
+
+      .logo-mark span {
+        margin-top: 4px;
+        color: #172b3c;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        white-space: nowrap;
+      }
+
+      .hero {
+        position: relative;
+        padding: 34px 22px 32px;
+        background:
+          radial-gradient(circle at 92% 9%, rgba(194, 159, 89, 0.15), transparent 24%),
+          linear-gradient(154deg, #101b25 0%, #172d3f 48%, #0e1e2a 100%);
+        text-align: center;
+      }
+
+      .hero::before {
+        position: absolute;
+        inset: 9px;
+        border: 1px solid rgba(202, 174, 114, 0.23);
+        content: "";
+        pointer-events: none;
+      }
+
+      .check {
+        display: flex;
+        width: 52px;
+        height: 52px;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 14px;
+        border: 1px solid rgba(210, 181, 119, 0.68);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.07);
+        color: var(--gold-light);
+        font-size: 24px;
+        font-weight: 700;
+      }
+
+      .eyebrow {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 8px;
+        color: #d9c18d;
+        font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+      }
+
+      .eyebrow::before,
+      .eyebrow::after {
+        width: 20px;
+        height: 1px;
+        background: #b99a5b;
+        content: "";
+      }
+
+      h1 {
+        margin: 0;
+        color: #f9f7f1;
+        font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+        font-size: clamp(22px, 6.4vw, 27px);
+        font-weight: 600;
+        line-height: 1.5;
+        letter-spacing: -0.01em;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+      }
+
+      .content {
+        flex: 1;
+        padding: 30px 20px 36px;
+        background: linear-gradient(180deg, #f5fafc 0%, #fff 100%);
+      }
+
+      .content p {
+        margin: 0 0 18px;
+        font-size: 15px;
+      }
+
+      .lead strong {
+        color: var(--navy);
+      }
+
+      .tel-box {
+        margin: 0 0 22px;
+        padding: 18px 16px;
+        border: 1px solid #bda56f;
+        border-radius: 5px;
+        background: #fff;
+        box-shadow: 0 8px 22px rgba(24, 57, 79, 0.1);
+        text-align: center;
+      }
+
+      .tel-box .label {
+        display: block;
+        margin-bottom: 4px;
+        color: #88652c;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      .tel-box a {
+        color: var(--navy);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+      }
+
+      .tel-box .note {
+        display: block;
+        margin-top: 2px;
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .free {
+        padding: 12px 14px;
+        border-left: 4px solid var(--gold);
+        border-radius: 3px;
+        background: #faf7ef;
+        color: var(--navy);
+        font-weight: 800;
+      }
+
+      .small {
+        color: #465c6c;
+      }
+
+      .back {
+        display: block;
+        width: min(100%, 300px);
+        margin: 28px auto 0;
+        padding: 14px 18px;
+        border: 1.5px solid #8a744a;
+        border-radius: 3px;
+        background: #fff;
+        color: #17354a;
+        font-size: 15px;
+        font-weight: 800;
+        text-align: center;
+        text-decoration: none;
+      }
+
+      .back:active {
+        background: #f4f1ea;
+      }
+
+      .footer {
+        padding: 28px 20px 30px;
+        background: #102b40;
+        color: #d4e0e7;
+        font-size: 12px;
+        line-height: 1.9;
+        text-align: center;
+      }
+
+      .footer a {
+        display: inline-block;
+        margin-bottom: 12px;
+        color: #e7f3fa;
+        font-size: 13px;
+      }
+
+      .footer small {
+        display: block;
+      }
+
+      @media (min-width: 481px) {
+        .page {
+          min-height: calc(100vh - 32px);
+          margin-top: 16px;
+          margin-bottom: 16px;
+          border-radius: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <a class="logo-mark" href="/unitedfront" aria-label="司法書士事務所ユナイテッドフロント">
+          <small>SOLICITOR'S OFFICE</small>
+          <strong>UNITED FRONT</strong>
+          <span>司法書士事務所ユナイテッドフロント</span>
+        </a>
+      </header>
+
+      <section class="hero" aria-labelledby="thanks-title">
+        <div class="check" aria-hidden="true">✓</div>
+        <p class="eyebrow">送信完了</p>
+        <h1 id="thanks-title">無料WEB相談の内容を<br />送信しました</h1>
+      </section>
+
+      <section class="content">
+        <p class="lead">
+          お送りいただきました内容を確認のうえ、<strong>ユナイテッドフロントより、お電話またはメールにてご返答させていただきます</strong>ので、しばらくお待ちください。
+        </p>
+
+        <div class="tel-box">
+          <span class="label">お電話は</span>
+          <a href="tel:0120936634">0120-936-634</a>
+          <span class="note">の番号からおかけします。</span>
+        </div>
+
+        <p class="small">
+          電話がこない、またはメールが届かない場合は、お手数ですが再度WEB診断をお送りください。
+        </p>
+
+        <p class="free">※WEB相談に費用は一切かかりません。</p>
+
+        <p class="small">
+          迷惑メールフォルダに自動的に振り分けられている可能性もございますので、一度ご確認いただきますようお願いいたします。
+        </p>
+
+        <a class="back" href="/unitedfront">トップページへ戻る</a>
+      </section>
+
+      <footer class="footer">
+        <a href="/unitedfront#privacy-policy">プライバシーポリシー</a>
+        <small>© 司法書士事務所ユナイテッドフロント All rights reserved.</small>
+      </footer>
+    </main>
+  </body>
+</html>

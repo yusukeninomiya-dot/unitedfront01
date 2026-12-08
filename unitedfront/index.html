@@ -1436,11 +1436,8 @@
           chat_q2: answers[1],
           chat_q3: answers[2],
         });
-        document.getElementById("formWrap").style.display = "none";
-        const success = document.getElementById("success");
-        success.classList.add("visible");
-        success.focus();
-        sticky.classList.remove("visible");
+        // 送信完了後はサンクスページへ移動(URLのパラメータは引き継ぐ)
+        window.location.href = "/unitedfront/thanks" + window.location.search;
       }
 
       leadForm.addEventListener("submit", async (event) => {
