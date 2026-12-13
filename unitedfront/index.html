@@ -34,6 +34,20 @@
     document.head.appendChild(a);
     })();
     </script>
+
+    <!-- Meta Pixel(ユナイテッドフロントLP / ID: 1947666376597755) -->
+    <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1947666376597755');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1947666376597755&ev=PageView&noscript=1"/></noscript>
+    <!-- End Meta Pixel -->
     <style>
       :root {
         --navy: #12365a;
@@ -1286,6 +1300,16 @@
 
       window.dataLayer = window.dataLayer || [];
 
+      // Meta Pixel にイベントを送る(Pixelが読み込めない環境でもLPは動くようにする)
+      function sendPixel(type, name, params) {
+        try {
+          if (typeof window.fbq === "function") window.fbq(type, name, params || {});
+        } catch (e) {
+          /* 計測に失敗しても申し込みには影響させない */
+        }
+      }
+      let diagnosisStarted = false;
+
       const questions = [
         {
           text: "現在の借金の合計額は？",
@@ -1350,6 +1374,12 @@
           question_number: current + 1,
         });
 
+        // 1問目に答えた時点で「診断開始」(1回だけ)
+        if (!diagnosisStarted) {
+          sendPixel("trackCustom", "DiagnosisStart");
+          diagnosisStarted = true;
+        }
+
         if (current < questions.length - 1) {
           current += 1;
           renderQuestion();
@@ -1367,6 +1397,8 @@
 
         if (!formViewed) {
           window.dataLayer.push({ event: "form_view" });
+          // 3問に答え終えてフォームが表示された時点で「診断完了」(1回だけ)
+          sendPixel("trackCustom", "DiagnosisComplete");
           formViewed = true;
         }
 
@@ -1447,6 +1479,11 @@
             }),
           );
           sessionStorage.setItem("uniqueId", leadId || "");
+          // Meta Pixel の成果計測用(afadのタグとは別のキーにする。サンクスページ側でafadが uniqueId を消すため)
+          sessionStorage.setItem(
+            "metaLeadId",
+            leadId || "lp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8),
+          );
         } catch (e) {
           /* 保存できない環境でも申し込み自体は完了させる */
         }

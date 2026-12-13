@@ -352,6 +352,35 @@
         }
       }
     </style>
+
+    <!-- Meta Pixel(ユナイテッドフロントLP / ID: 1947666376597755) -->
+    <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1947666376597755');
+    fbq('track', 'PageView');
+
+    // 成果(Lead):フォーム送信に成功して移動してきた場合だけ、1回だけ送る。
+    // ・直接このURLを開いた人は数えない(送信時に保存した申込IDがない)
+    // ・再読み込みしても二重に数えない
+    // ・申込IDを eventID にしておき、将来コンバージョンAPIを入れたときの重複排除に使う
+    (function () {
+      try {
+        var leadId = sessionStorage.getItem('metaLeadId');
+        if (!leadId) return;
+        fbq('track', 'Lead', { content_name: 'ユナイテッドフロント無料診断' }, { eventID: 'lead_' + leadId });
+        sessionStorage.removeItem('metaLeadId');
+      } catch (e) {
+        /* 計測に失敗してもページ表示には影響させない */
+      }
+    })();
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1947666376597755&ev=PageView&noscript=1"/></noscript>
+    <!-- End Meta Pixel -->
   </head>
   <body>
     <main class="page">
