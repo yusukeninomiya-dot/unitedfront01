@@ -6,7 +6,76 @@
     <meta name="robots" content="noindex, nofollow" />
     <title>送信完了｜司法書士事務所ユナイテッドフロント</title>
 
-    <!-- afad グループ成果タグはここに設置予定 -->
+    <!-- afad グループ成果タグ -->
+    <script>
+    (function () {
+      var raw = sessionStorage.getItem('ss_analytics');
+      if (!raw) return;
+
+      var data;
+      try {
+        data = JSON.parse(raw);
+      } catch (e) {
+        return;
+      }
+
+      var answers = data.answers || [];
+      function getAnswer(id) {
+        var answer = answers.find(function (item) {
+          return item.qsetId === id;
+        });
+        return answer ? answer.qsetAns : '';
+      }
+
+      var uqid = '00610Rb3v9163efR';
+      var gid = '16';
+      var af = '';
+      var pid = '';
+      var amount = '';
+
+      var uid = {
+        uid1: getAnswer(1),
+        uid2: getAnswer(2),
+        uid3: getAnswer(3),
+        uid4: getAnswer(4),
+        uid5: data.prefectures || '',
+        uid6: data.age || '',
+        uid7: data.phone || '',
+        uid8: data.email || '',
+        uid9: sessionStorage.getItem('uniqueId') || '',
+        uid10: '',
+        uid11: '',
+        uid12: '',
+        uid13: '',
+        uid14: '',
+        uid15: '',
+        uid16: '',
+        uid17: '',
+        uid18: '',
+        uid19: '',
+        uid20: '',
+        uid21: '',
+        uid22: '',
+        uid23: '',
+        uid24: '',
+        uid25: ''
+      };
+
+      var script = document.createElement('script');
+      script.src = '//ac.affi-ads.com/ac/action_js.php';
+      script.id = 'afadaction-' + Date.now();
+      script.addEventListener('load', function () {
+        if (window.fpcAction) {
+          (new fpcAction(script.id)).groupAction(gid, af, uid, pid, amount, uqid);
+        }
+      });
+
+      document.head.appendChild(script);
+
+      sessionStorage.removeItem('ss_analytics');
+      sessionStorage.removeItem('uniqueId');
+    })();
+    </script>
 
     <style>
       :root {

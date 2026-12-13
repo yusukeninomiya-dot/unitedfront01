@@ -1429,6 +1429,29 @@
           : "プライバシーポリシーへの同意が必要です。";
       });
 
+      // afad グループ成果タグ(サンクスページ)が読み取るデータを一時保存する
+      function saveConversionData(leadId) {
+        try {
+          sessionStorage.setItem(
+            "ss_analytics",
+            JSON.stringify({
+              answers: [
+                { qsetId: 1, qsetAns: answers[0] },
+                { qsetId: 2, qsetAns: answers[1] },
+                { qsetId: 3, qsetAns: answers[2] },
+              ],
+              prefectures: "",
+              age: "",
+              phone: normalizePhone(phone.value),
+              email: email.value.trim(),
+            }),
+          );
+          sessionStorage.setItem("uniqueId", leadId || "");
+        } catch (e) {
+          /* 保存できない環境でも申し込み自体は完了させる */
+        }
+      }
+
       function showSuccess() {
         window.dataLayer.push({
           event: "form_submit",
@@ -1483,10 +1506,11 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload),
           });
+          const result = await res.json().catch(() => ({}));
           if (!res.ok) {
-            const result = await res.json().catch(() => ({}));
             throw new Error(result.error || `status_${res.status}`);
           }
+          saveConversionData(result.id);
         } catch (error) {
           submitButton.disabled = false;
           submitButton.textContent = submitLabel;
