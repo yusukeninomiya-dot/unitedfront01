@@ -1552,7 +1552,9 @@
           submitButton.disabled = false;
           submitButton.textContent = submitLabel;
           formError.textContent =
-            error.message === "rate_limited"
+            error.message === "already_applied"
+              ? "すでにお申し込みを受け付けております。担当者より順次ご連絡いたしますので、今しばらくお待ちください。お急ぎの方は 0120-936-634 までお電話ください。"
+              : error.message === "rate_limited"
               ? "短時間に複数回のお申し込みがありました。時間をおいて再度お試しください。"
               : "送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。";
           return;
